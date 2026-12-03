@@ -44,7 +44,7 @@ Ba option dùng chung **một bài lab mẫu, một rubric 5 tiêu chí và mộ
 | Đánh đổi chính | Toàn quyền và hiểu rubric hơn, nhưng tốn công và vẫn bị điểm mù quen mắt | Bao phủ đủ, có bằng chứng, nhưng phải đọc nhiều và dễ tin AI khi AI sai | Ít công nhất, nhưng học ít và dễ chấp nhận mù quáng nội dung AI viết |
 | Prototype | [option-a.html](prototype/option-a.html) | [option-b.html](prototype/option-b.html) | [option-c.html](prototype/option-c.html) |
 
-Link chạy online và thứ tự luân phiên: [prototype-link.md](prototype-link.md). Comparison Contract, Distance Check và Human–AI Decision Table đầy đủ: [three-option-design-sheet.md](three-option-design-sheet.md).
+**Chạy online:** https://ndhai255.github.io/K5-Track1-Day19-SCP404/prototype/ · Thứ tự luân phiên: [prototype-link.md](prototype-link.md). Comparison Contract, Distance Check và Human–AI Decision Table đầy đủ: [three-option-design-sheet.md](three-option-design-sheet.md).
 
 ---
 

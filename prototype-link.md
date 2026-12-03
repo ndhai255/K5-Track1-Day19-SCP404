@@ -4,14 +4,14 @@
 
 ## Link online
 
-**GitHub Pages:** `https://<github-user>.github.io/K5-Track1-Day19-SCP404/prototype/` *(điền sau khi bật Pages: Settings › Pages › Deploy from branch `main` / root)*
+**GitHub Pages:** https://ndhai255.github.io/K5-Track1-Day19-SCP404/prototype/
 
 | Phương án | Link |
 |---|---|
-| Trang bắt đầu (chọn thứ tự luân phiên) | `.../prototype/index.html` |
-| Option A: Tự kiểm theo rubric | `.../prototype/option-a.html` |
-| Option B: Bảng đối chiếu có bằng chứng | `.../prototype/option-b.html` |
-| Option C: AI rà và đề xuất bản sửa | `.../prototype/option-c.html` |
+| Trang bắt đầu (chọn thứ tự luân phiên) | https://ndhai255.github.io/K5-Track1-Day19-SCP404/prototype/index.html |
+| Option A: Tự kiểm theo rubric | https://ndhai255.github.io/K5-Track1-Day19-SCP404/prototype/option-a.html |
+| Option B: Bảng đối chiếu có bằng chứng | https://ndhai255.github.io/K5-Track1-Day19-SCP404/prototype/option-b.html |
+| Option C: AI rà và đề xuất bản sửa | https://ndhai255.github.io/K5-Track1-Day19-SCP404/prototype/option-c.html |
 
 ## Chạy trên máy
 
