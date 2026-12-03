@@ -29,6 +29,58 @@
   }
 
   /* ---------------------------------------------------------------------
+     0b. Nhật ký thao tác (chỉ lưu trên trình duyệt của máy test, xem ở log.html)
+         Ghi hành vi khách quan: bấm gì, lúc nào, dừng bao lâu. Không ghi nội dung gõ.
+     --------------------------------------------------------------------- */
+  const LOG_KEY = "scp404-session-log";
+  const PAUSE_MS = 3000; // lab: "chần chừ hơn 3 giây"
+  function readLog() {
+    try { return JSON.parse(localStorage.getItem(LOG_KEY)) || null; } catch (e) { return null; }
+  }
+  function writeLog(log) { try { localStorage.setItem(LOG_KEY, JSON.stringify(log)); } catch (e) { /* bỏ qua */ } }
+  function logEvent(type, detail) {
+    let log = readLog();
+    if (!log) log = { startedAt: Date.now(), order: ORDER || "", events: [] };
+    log.events.push({ t: Date.now(), opt: OPTION, type: type, detail: String(detail || "").slice(0, 160), screen: currentScreen() });
+    if (log.events.length > 2000) log.events.shift();
+    writeLog(log);
+  }
+  function currentScreen() {
+    if (document.querySelector(".result")) return "Kết quả";
+    const h = document.querySelector("#panel h2");
+    return h ? h.textContent.trim().slice(0, 50) : "";
+  }
+  function describeTarget(el) {
+    const sec = el.closest(".sec-body");
+    if (sec && sec.closest("#left")) { const t = sec.closest(".sec").querySelector(".sec-title span"); return "Bấm vào bài để sửa: " + (t ? t.textContent : ""); }
+    const q = el.closest(".quote"); if (q) return "Bấm đoạn trích bằng chứng: “" + q.textContent.trim().slice(0, 50) + "”";
+    const s = el.closest("summary"); if (s) return "Mở/đóng: " + s.textContent.trim().slice(0, 60);
+    const b = el.closest("button, a"); if (!b) return null;
+    const card = b.closest("[data-crit], [data-patch]");
+    const where = card ? " [" + (card.dataset.crit || (card.querySelector(".crit-head b") || {}).textContent || card.dataset.patch).toString().split(" ·")[0] + "]" : "";
+    return "Bấm: " + b.textContent.trim().replace(/\s+/g, " ").slice(0, 60) + where;
+  }
+  function initLogger() {
+    logEvent("open", "Mở Phương án " + OPTION);
+    document.addEventListener("click", (e) => { const d = describeTarget(e.target); if (d) logEvent("click", d); }, true);
+    let lastEdit = {};
+    document.addEventListener("input", (e) => {
+      const sec = e.target.closest && e.target.closest(".sec");
+      if (!sec) return;
+      const id = sec.dataset.sec, now = Date.now();
+      if (!lastEdit[id] || now - lastEdit[id] > 8000) logEvent("edit", "Gõ sửa " + sec.querySelector(".sec-title span").textContent);
+      lastEdit[id] = now;
+    }, true);
+    let last = Date.now();
+    const activity = () => {
+      const now = Date.now();
+      if (now - last >= PAUSE_MS && document.visibilityState === "visible") logEvent("pause", "Dừng " + Math.round((now - last) / 1000) + " giây");
+      last = now;
+    };
+    ["mousemove", "mousedown", "keydown", "wheel", "touchstart"].forEach((ev) => document.addEventListener(ev, activity, { passive: true, capture: true }));
+  }
+
+  /* ---------------------------------------------------------------------
      1. FIXTURE dùng chung (70%)
      --------------------------------------------------------------------- */
   const ASSIGNMENT = {
@@ -324,6 +376,8 @@
   function submit(summaryHtml) {
     snapshot = SECTIONS.map((s) => ({ id: s.id, text: getSecText(s.id) }));
     const changed = changedSections();
+    const tmp = document.createElement("div"); tmp.innerHTML = summaryHtml;
+    logEvent("submit", "NỘP BÀI · sửa " + changed.length + "/5 mục · " + tmp.textContent.replace(/\s+/g, " ").trim());
     const submittedAt = fmtClock(simMinutes());
     const versionLine = changed.length
       ? "Bản đã sửa · thay đổi " + changed.length + "/5 mục (" + changed.map((s) => s.title.split(".")[0]).map((n) => "mục " + n).join(", ") + ")"
@@ -732,4 +786,5 @@
 
   renderShell();
   startOption();
+  initLogger();
 })();
